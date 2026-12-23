@@ -20,6 +20,18 @@ export const errorHandler: ErrorRequestHandler = ( err, _req, res, next) => {
         return;
     }
 
+    if (err instanceof SyntaxError && "type" in err && err.type === "entity.parse.failed") {
+        res.status(400).json({
+            success: false,
+            error: {
+                code: "INVALID_JSON",
+                message: "Request body contains invalid JSON"
+            }
+        });
+
+        return;
+    }
+
     console.error(err);
 
     res.status(500).json({

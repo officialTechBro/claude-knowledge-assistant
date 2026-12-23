@@ -1,8 +1,9 @@
 import express from "express";
 import { env } from "./config/env.js";
-import { askAgentSchema } from "./schemas/agent.schema.js";
+import { type AskAgentInput, askAgentSchema } from "./schemas/agent.schema.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 import { notFoundHandler } from "./middleware/not-found.middleware.js";
+import { validateBody } from "./middleware/validate.middleware.js";
 
 const app = express();
 
@@ -32,27 +33,20 @@ app.get("/api/info", (_req, res) => {
   });
 });
 
-app.post("/api/agent/ask", (req, res) => {
-    const result = askAgentSchema.safeParse(req.body)
+app.post("/api/agent/ask", validateBody(askAgentSchema), (req, res) => {
+   const {question, conversationId} = req.body as AskAgentInput
 
-    if (!result.success) {
-        res.status(400).json({
-            error: "Validatation failed",
-            details: result.error.issues
-        })
-        return
-    }
 
-    const {question} = result.data
 
     res.status(200).json({
         question,
+        conversationId,
         answer: "Claude integration coming soon"
     });
 });
 
-app.use(errorHandler)
 app.use(notFoundHandler)
+app.use(errorHandler)
 
 app.listen(env.PORT, () => {
   console.log(`Server running on http://localhost:${env.PORT}`);
