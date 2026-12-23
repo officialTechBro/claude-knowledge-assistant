@@ -1,0 +1,16 @@
+src/index.ts
+  h_39a45d802f5480 3,6
+src/schemas/agent.schema.ts
+  h_39a45d802f5480 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c1eb03b463c44bfa64d0382f75d5568c26a918db",
+  "prompts": {},
+  "humans": {
+    "h_39a45d802f5480": {
+      "author": "Taiwo Oladosu <oladosutaiwo.official@outlook.com>"
+    }
+  }
+}
