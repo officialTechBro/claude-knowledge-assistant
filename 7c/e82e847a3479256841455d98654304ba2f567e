@@ -1,0 +1,19 @@
+src/middleware/validate.middleware.ts
+  s_00e7aaff58756f::t_23030d33e272e9 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "7ce82e847a3479256841455d98654304ba2f567e",
+  "prompts": {},
+  "sessions": {
+    "s_00e7aaff58756f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0d1ae8d-95f8-43b5-9fc8-3c4597f9db89",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taiwo Oladosu <oladosutaiwo.official@outlook.com>"
+    }
+  }
+}
