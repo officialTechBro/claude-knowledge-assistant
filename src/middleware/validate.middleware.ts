@@ -1,21 +1,29 @@
 import type { RequestHandler } from "express";
 import { z } from "zod";
+import { AppError } from "../errors/app.error.js";
 
 export function validateBody(schema: z.ZodType): RequestHandler {
-  return (req, res, next) => {
-    const result = schema.safeParse(req.body);
+    return (req, res, next) => {
+        const result = schema.safeParse(req.body);
 
-    if (!result.success) {
-      res.status(400).json({
-        error: "Validation failed",
-        details: result.error.issues
-      });
+        if (!result.success) {
+            next(
+                new AppError(
+                    400,
+                    "Validation failed",
+                    "VALIDATION_ERROR",
+                    result.error.issues.map((issue) => ({
+                        field: issue.path.join("."),
+                        message: issue.message
+                    }))
+                )
+            )
 
-      return;
-    }
+            return;
+        }
 
-    req.body = result.data;
+        req.body = result.data;
 
-    next();
-  };
+        next();
+    };
 }

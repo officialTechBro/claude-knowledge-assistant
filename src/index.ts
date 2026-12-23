@@ -1,6 +1,8 @@
 import express from "express";
 import { env } from "./config/env.js";
 import { askAgentSchema } from "./schemas/agent.schema.js";
+import { errorHandler } from "./middleware/error.middleware.js";
+import { notFoundHandler } from "./middleware/not-found.middleware.js";
 
 const app = express();
 
@@ -48,6 +50,9 @@ app.post("/api/agent/ask", (req, res) => {
         answer: "Claude integration coming soon"
     });
 });
+
+app.use(errorHandler)
+app.use(notFoundHandler)
 
 app.listen(env.PORT, () => {
   console.log(`Server running on http://localhost:${env.PORT}`);
