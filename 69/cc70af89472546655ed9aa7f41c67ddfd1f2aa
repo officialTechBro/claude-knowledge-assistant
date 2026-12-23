@@ -1,0 +1,22 @@
+src/middleware/validate.middleware.ts
+  h_39a45d802f5480 6-7,9-15
+src/middleware/not-found.middleware.ts
+  h_39a45d802f5480 1-12
+src/index.ts
+  h_39a45d802f5480 4-5
+src/errors/app.error.ts
+  h_39a45d802f5480 1-12
+src/middleware/error.middleware.ts
+  h_39a45d802f5480 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "69cc70af89472546655ed9aa7f41c67ddfd1f2aa",
+  "prompts": {},
+  "humans": {
+    "h_39a45d802f5480": {
+      "author": "Taiwo Oladosu <oladosutaiwo.official@outlook.com>"
+    }
+  }
+}
