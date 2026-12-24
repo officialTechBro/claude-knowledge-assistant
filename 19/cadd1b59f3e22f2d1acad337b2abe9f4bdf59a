@@ -1,0 +1,24 @@
+src/server/app.ts
+  h_39a45d802f5480 1-23
+src/server/main.ts
+  h_39a45d802f5480 1-2,4,7-8
+src/controllers/agent.controller.ts
+  h_39a45d802f5480 1-11
+package.json
+  h_39a45d802f5480 5,7,9
+src/services/agent.service.ts
+  h_39a45d802f5480 1-25
+src/routes/agent.routes.ts
+  h_39a45d802f5480 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "19cadd1b59f3e22f2d1acad337b2abe9f4bdf59a",
+  "prompts": {},
+  "humans": {
+    "h_39a45d802f5480": {
+      "author": "Taiwo Oladosu <oladosutaiwo.official@outlook.com>"
+    }
+  }
+}
