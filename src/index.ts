@@ -1,53 +1,25 @@
 import express from "express";
 import { env } from "./config/env.js";
-import { type AskAgentInput, askAgentSchema } from "./schemas/agent.schema.js";
+
+import { requestLogger } from "./middleware/request-logger.middleware.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 import { notFoundHandler } from "./middleware/not-found.middleware.js";
-import { validateBody } from "./middleware/validate.middleware.js";
+import { rootRouter } from "./routes/index.js";
 
 const app = express();
 
-app.use((req, res, next) => {
-    if (env.LOG_LEVEL === "debug" || env.LOG_LEVEL === "info") {
-        console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`)
-    }
-    next()
-})
-
+// Application middleware
+app.use(requestLogger);
 app.use(express.json({ limit: "100kb" }));
 
-app.get("/health", (_req, res) => {
-  res.status(200).json({
-    status: "ok",
-    message: `${env.APP_NAME} is running`
-  });
-});
+// Application routes
+app.use(rootRouter);
 
-app.get("/api/info", (_req, res) => {
-  res.status(200).json({
-    name: env.APP_NAME,
-    version: env.APP_VERSION,
-    description: "An agentic RAG application",
-    status: env.NODE_ENV,
-    logLevel: env.LOG_LEVEL
-  });
-});
+// Error handling
+app.use(notFoundHandler);
+app.use(errorHandler);
 
-app.post("/api/agent/ask", validateBody(askAgentSchema), (req, res) => {
-   const {question, conversationId} = req.body as AskAgentInput
-
-
-
-    res.status(200).json({
-        question,
-        conversationId,
-        answer: "Claude integration coming soon"
-    });
-});
-
-app.use(notFoundHandler)
-app.use(errorHandler)
-
+// Server startup
 app.listen(env.PORT, () => {
   console.log(`Server running on http://localhost:${env.PORT}`);
   console.log(`Environment: ${env.NODE_ENV}`);
