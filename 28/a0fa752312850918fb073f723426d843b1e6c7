@@ -1,0 +1,18 @@
+src/config/env.ts
+  h_39a45d802f5480 6
+src/experiments/first-agent.ts
+  h_39a45d802f5480 1-51
+.env.example
+  h_39a45d802f5480 5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "28a0fa752312850918fb073f723426d843b1e6c7",
+  "prompts": {},
+  "humans": {
+    "h_39a45d802f5480": {
+      "author": "Taiwo Oladosu <oladosutaiwo.official@outlook.com>"
+    }
+  }
+}
