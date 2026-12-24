@@ -17,8 +17,8 @@ export async function askAgent(input: AskAgentInput): Promise<AskAgentResult> {
         ...(input.conversationId !== undefined ? { conversationId: input.conversationId } : {}),
         answer: "Claude integration coming soon",
         metadata: {
-            provider: "Claude",
-            model: "haiku",
+            provider: "mock",
+            model: "placeholder",
             timestamp: new Date().toISOString()
         }
     };
