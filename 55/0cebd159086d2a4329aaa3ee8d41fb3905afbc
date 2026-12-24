@@ -1,0 +1,22 @@
+src/index.ts
+  h_39a45d802f5480 3-4,7,11
+src/routes/agent.routes.ts
+  h_39a45d802f5480 1-16
+src/routes/index.ts
+  h_39a45d802f5480 1-8
+src/middleware/request-logger.middleware.ts
+  h_39a45d802f5480 1-12
+src/routes/health.routes.ts
+  h_39a45d802f5480 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "550cebd159086d2a4329aaa3ee8d41fb3905afbc",
+  "prompts": {},
+  "humans": {
+    "h_39a45d802f5480": {
+      "author": "Taiwo Oladosu <oladosutaiwo.official@outlook.com>"
+    }
+  }
+}
