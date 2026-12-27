@@ -3,7 +3,7 @@ import { z } from "zod";
 import { AppError } from "../errors/app.error.js";
 
 export function validateBody(schema: z.ZodType): RequestHandler {
-    return (req, res, next) => {
+    return (req, _res, next) => {
         const result = schema.safeParse(req.body);
 
         if (!result.success) {

@@ -5,8 +5,8 @@ export type AskAgentResult = {
   conversationId?: string;
   answer: string;
   metadata: {
-    provider: string,
-    model: string,
+    provider: string
+    model: string
     timestamp: string
   }
 };

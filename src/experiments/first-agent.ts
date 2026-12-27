@@ -25,7 +25,7 @@ async function main(): Promise<void> {
     if (message.subtype === "success" && !message.is_error) {
           const result = {
             answer: message.result,
-            duration: message.duration_ms,
+            durationMs: message.duration_ms,
             turns: message.num_turns,
             inputTokens: message.usage.input_tokens,
             outputTokens: message.usage.output_tokens,
@@ -36,7 +36,7 @@ async function main(): Promise<void> {
           console.log(result);
       } else {
           console.error("Agent execution failed:", message.subtype);
-process.exitCode = 1;
+          process.exitCode = 1;
       }
   }
 
