@@ -1,0 +1,18 @@
+src/services/agent.service.ts
+  h_39a45d802f5480 1-2,10-14,17-18,22-25,27-28,30-37
+src/prompts/knowledge-assistant.prompt.ts
+  h_39a45d802f5480 1-22
+src/agents/claude.agent.ts
+  h_39a45d802f5480 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "8ea8da315a128ab646e81ec40600a684e6102266",
+  "prompts": {},
+  "humans": {
+    "h_39a45d802f5480": {
+      "author": "Taiwo Oladosu <oladosutaiwo.official@outlook.com>"
+    }
+  }
+}
